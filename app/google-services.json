@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "743599378168",
+    "project_id": "apps-dc02b",
+    "storage_bucket": "apps-dc02b.firebasestorage.app",
+    "firebase_url": "https://apps-dc02b-default-rtdb.firebaseio.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:743599378168:android:a8753efad265236f66b50d",
+        "android_client_info": {
+          "package_name": "com.example.makeitso"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9WgAZMW4XD37jxPRU4Fut7x3yJxJXT7I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
