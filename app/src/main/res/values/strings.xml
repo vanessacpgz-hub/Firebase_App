@@ -55,6 +55,7 @@
     <!-- CRUD en Firebase (Unidad 4) -->
     <string name="personas">CRUD Personas (Firebase)</string>
     <string name="agregar">Agregar</string>
+    <string name="eliminar">Eliminar</string>
     <string name="nombre">Nombre</string>
     <string name="apellidos">Apellidos</string>
     <string name="correo">Correo</string>
@@ -62,4 +63,6 @@
     <string name="requerido">Requerido</string>
     <string name="lista_personas">Lista de Personas</string>
     <string name="persona_agregada">Agregado</string>
+    <string name="persona_eliminada">Persona eliminada</string>
+    <string name="personas_eliminadas">Todas las personas eliminadas</string>
 </resources>

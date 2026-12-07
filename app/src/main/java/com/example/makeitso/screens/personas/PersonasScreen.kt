@@ -1,7 +1,9 @@
 package com.example.makeitso.screens.personas
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,6 +19,7 @@ import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -42,6 +45,9 @@ fun PersonasScreen(viewModel: PersonasViewModel = hiltViewModel()) {
         IconButton(onClick = viewModel::onAgregarClick) {
           Icon(Icons.Filled.Add, contentDescription = stringResource(AppText.agregar))
         }
+        IconButton(onClick = viewModel::onEliminarTodasClick) {
+          Icon(Icons.Filled.Delete, contentDescription = stringResource(AppText.eliminar))
+        }
       }
     )
     Column(modifier = Modifier.padding(16.dp)) {
@@ -54,7 +60,11 @@ fun PersonasScreen(viewModel: PersonasViewModel = hiltViewModel()) {
         style = MaterialTheme.typography.h5,
         modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
       )
-      LazyColumn { items(personas, key = { it.uid }) { PersonaItem(it) } }
+      LazyColumn {
+        items(personas, key = { it.uid }) { persona ->
+          PersonaItem(persona = persona, onDeleteClick = { viewModel.onEliminarClick(it) })
+        }
+      }
     }
   }
 }
@@ -85,11 +95,26 @@ private fun CampoPersona(
 }
 
 @Composable
-private fun PersonaItem(persona: Persona) {
+private fun PersonaItem(
+  persona: Persona,
+  onDeleteClick: (String) -> Unit
+) {
   Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), elevation = 2.dp) {
-    Column(modifier = Modifier.padding(12.dp)) {
-      Text("${persona.nombre} ${persona.apellido}", style = MaterialTheme.typography.subtitle1)
-      Text(persona.correo, style = MaterialTheme.typography.body2)
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Column(modifier = Modifier.weight(1f)) {
+        Text("${persona.nombre} ${persona.apellido}", style = MaterialTheme.typography.subtitle1)
+        Text(persona.correo, style = MaterialTheme.typography.body2)
+      }
+      IconButton(onClick = { onDeleteClick(persona.uid) }) {
+        Icon(
+          Icons.Filled.Delete,
+          contentDescription = stringResource(AppText.eliminar),
+          tint = MaterialTheme.colors.error
+        )
+      }
     }
   }
 }

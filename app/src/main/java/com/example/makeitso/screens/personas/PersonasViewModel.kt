@@ -47,4 +47,18 @@ class PersonasViewModel @Inject constructor(
       SnackbarManager.showMessage(AppText.persona_agregada)
     }
   }
+
+  fun onEliminarClick(personaId: String) {
+    launchCatching {
+      personaService.eliminar(personaId)
+      SnackbarManager.showMessage(AppText.persona_eliminada)
+    }
+  }
+
+  fun onEliminarTodasClick() {
+    launchCatching {
+      personaService.eliminarTodas()
+      SnackbarManager.showMessage(AppText.personas_eliminadas)
+    }
+  }
 }

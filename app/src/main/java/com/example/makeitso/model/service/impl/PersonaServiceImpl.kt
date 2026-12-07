@@ -39,6 +39,16 @@ class PersonaServiceImpl @Inject constructor(database: FirebaseDatabase) : Perso
     referencia.child(uid).setValue(persona.copy(uid = uid)).await()
   }
 
+  // Eliminar una persona por su ID
+  override suspend fun eliminar(personaId: String) {
+    referencia.child(personaId).removeValue().await()
+  }
+
+  // Eliminar todas las personas
+  override suspend fun eliminarTodas() {
+    referencia.removeValue().await()
+  }
+
   companion object {
     private const val PERSONA_NODE = "Persona"
   }
